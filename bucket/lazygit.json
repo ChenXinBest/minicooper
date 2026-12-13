@@ -1,17 +1,17 @@
 {
-    "version": "0.67.0",
+    "version": "0.68.0",
     "description": "Simple terminal UI for git commands",
     "homepage": "https://github.com/jesseduffield/lazygit",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_windows_x86_64.zip",
-            "hash": "beda3b6aa59d78224264d2b98748c231bb34b66525e5553b66af7c854a64a24e",
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip",
+            "hash": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8",
             "extract": "lazygit.exe"
         },
         "arm64": {
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_windows_arm64.zip",
-            "hash": "c0508ad1c2dfc4cb20e87d2ece1c326d3ccdc66e18a985ebfea7655da06f025d",
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip",
+            "hash": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0",
             "extract": "lazygit.exe"
         }
     },
