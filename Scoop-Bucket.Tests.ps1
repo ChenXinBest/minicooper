@@ -30,15 +30,14 @@ Describe 'Manifest required fields' {
 }
 
 Describe 'Manifest architecture coverage' {
-    It '<_> declares both 64bit and arm64' -ForEach $Manifests {
+    It '<_> declares 64bit' -ForEach $Manifests {
         $json = Get-Content -Raw $_.FullName | ConvertFrom-Json
         $json.architecture.PSObject.Properties.Name | Should -Contain '64bit'
-        $json.architecture.PSObject.Properties.Name | Should -Contain 'arm64'
     }
 
-    It '<_> has url and hash for both architectures' -ForEach $Manifests {
+    It '<_> has url and hash for every declared architecture' -ForEach $Manifests {
         $json = Get-Content -Raw $_.FullName | ConvertFrom-Json
-        foreach ($arch in @('64bit', 'arm64')) {
+        foreach ($arch in $json.architecture.PSObject.Properties.Name) {
             $json.architecture.$arch.url  | Should -Not -BeNullOrEmpty
             $json.architecture.$arch.hash | Should -Not -BeNullOrEmpty
         }
@@ -65,13 +64,11 @@ Describe 'checkver and autoupdate are present' {
 }
 
 Describe 'URLs are reachable' -Skip:(-not $env:RUN_URL_CHECK) {
-    It '<_> <_.architecture.64bit.url> returns 200' -ForEach $Manifests {
-        $url = (Get-Content -Raw $_.FullName | ConvertFrom-Json).architecture.'64bit'.url
-        (Invoke-WebRequest -Uri $url -UseBasicParsing -Method Head -MaximumRedirection 5).StatusCode | Should -Be 200
-    }
-
-    It '<_> <_.architecture.arm64.url> returns 200' -ForEach $Manifests {
-        $url = (Get-Content -Raw $_.FullName | ConvertFrom-Json).architecture.arm64.url
-        (Invoke-WebRequest -Uri $url -UseBasicParsing -Method Head -MaximumRedirection 5).StatusCode | Should -Be 200
+    It '<_> all declared architecture urls return 200' -ForEach $Manifests {
+        $json = Get-Content -Raw $_.FullName | ConvertFrom-Json
+        foreach ($arch in $json.architecture.PSObject.Properties.Name) {
+            $url = $json.architecture.$arch.url
+            (Invoke-WebRequest -Uri $url -UseBasicParsing -Method Head -MaximumRedirection 5).StatusCode | Should -Be 200
+        }
     }
 }

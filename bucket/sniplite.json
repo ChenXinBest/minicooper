@@ -1,0 +1,36 @@
+{
+    "version": "2.0",
+    "description": "Ultra-light, blazing-fast screenshot and pin tool",
+    "homepage": "https://github.com/MrTangLuyao/sniplite",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/MrTangLuyao/sniplite/releases/download/v2.0/sniplite_win_2.0_portable_full_amd64.exe#/sniplite.exe",
+            "hash": "3773ad02fb7d030542c5b90d5de4462606536959f47286a45133061fcbfd48de"
+        }
+    },
+    "bin": "sniplite.exe",
+    "shortcuts": [
+        [
+            "sniplite.exe",
+            "sniplite"
+        ]
+    ],
+    "persist": [
+        "sniplite.ini",
+        "ocr"
+    ],
+    "notes": "portable_full edition: includes screen recording, built-in PP-OCR and MCP. Windows builds are x64 only.",
+    "checkver": {
+        "url": "https://api.github.com/repos/MrTangLuyao/sniplite/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/MrTangLuyao/sniplite/releases/download/v$version/sniplite_win_$version_portable_full_amd64.exe#/sniplite.exe"
+            }
+        }
+    }
+}
